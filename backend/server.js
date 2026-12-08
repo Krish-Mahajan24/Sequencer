@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
@@ -38,8 +39,10 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
-// Serve static frontend files if accessed via backend
-const frontendPath = path.resolve(__dirname, '..', 'frontend');
+// Serve static built React frontend files if accessed via backend
+const frontendDistPath = path.resolve(__dirname, '..', 'frontend', 'dist');
+const publicFrontendPath = path.resolve(__dirname, '..', 'public');
+const frontendPath = fs.existsSync(frontendDistPath) ? frontendDistPath : publicFrontendPath;
 app.use('/frontend', express.static(frontendPath));
 app.use(express.static(frontendPath));
 
@@ -83,6 +86,16 @@ app.use('/api/tracks', trackRoutes);
 app.use('/api/playlists', playlistRoutes);
 app.use('/api/sequences', sequenceRoutes);
 app.use('/api/history', historyRoutes);
+
+// SPA fallback for React Router routes (both /... and /frontend/...)
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) return next();
+  const indexFile = path.join(frontendPath, 'index.html');
+  if (fs.existsSync(indexFile)) {
+    return res.sendFile(indexFile);
+  }
+  return next();
+});
 
 // Error Middlewares
 app.use(notFound);

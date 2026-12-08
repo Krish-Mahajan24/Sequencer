@@ -5,12 +5,13 @@
   "engines": { "node": "22.x" },
   "description": "Sequencer - Mood-transition playlist ordering tool with MVC Backend & MongoDB Atlas",
   "scripts": {
-    "postinstall": "npm ci --prefix backend",
-    "build": "node scripts/build-vercel.cjs",
+    "postinstall": "npm ci --prefix backend && npm ci --prefix frontend",
+    "build": "npm run build --prefix frontend && node scripts/build-vercel.cjs",
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js",
+    "dev:frontend": "npm run dev --prefix frontend",
     "backend": "cd backend && npm run dev",
-    "install:all": "cd backend && npm install"
+    "install:all": "cd backend && npm install && cd ../frontend && npm install"
   },
   "dependencies": { "express": "^4.21.0" },
   "keywords": [

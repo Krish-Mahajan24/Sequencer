@@ -1,0 +1,29 @@
+body.theme-privacy {
+  margin: 0;
+  background: #100b10;
+  color: #f4edf1;
+  font: 17px/1.7 system-ui, sans-serif;
+}
+
+.theme-privacy main {
+  max-width: 760px;
+  margin: auto;
+  padding: 48px 24px;
+}
+
+.theme-privacy a {
+  color: #ff82b2;
+}
+
+.theme-privacy h1,
+.theme-privacy h2 {
+  line-height: 1.25;
+}
+
+.theme-privacy h2 {
+  margin-top: 32px;
+}
+
+.theme-privacy small {
+  color: #b8a9b1;
+}
