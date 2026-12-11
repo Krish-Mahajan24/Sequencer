@@ -6,10 +6,7 @@
   "functions": {
     "server.js": {
       "maxDuration": 60,
-      "includeFiles": [
-        "CE2/views/**",
-        "FE/dist/index.html"
-      ]
+      "includeFiles": "{CE2/views/**,FE/dist/index.html}"
     }
   },
   "headers": [
