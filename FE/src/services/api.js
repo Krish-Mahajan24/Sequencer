@@ -39,6 +39,7 @@ async function request(endpoint, options = {}) {
   try {
     const response = await fetch(url, {
       ...options,
+      signal: options.signal || AbortSignal.timeout(20000),
       headers,
     });
 

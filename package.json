@@ -14,7 +14,7 @@
     "dev:frontend": "npm run dev --prefix FE",
     "backend": "cd CE2 && npm run dev",
     "install:all": "cd CE2 && npm install && cd ../FE && npm install",
-    "test": "node CE2/test/catalog.integration.cjs && node CE2/test/mongodb.integration.cjs && node CE2/test/oauth.integration.cjs"
+    "test": "npm test --prefix FE && node CE2/test/catalog.integration.cjs && node CE2/test/mongodb.integration.cjs && node CE2/test/oauth.integration.cjs"
   },
   "dependencies": {
     "express": "^4.21.0"

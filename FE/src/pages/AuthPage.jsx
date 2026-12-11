@@ -45,13 +45,15 @@ export default function AuthPage({ mode = 'signin' }) {
     const fragment = new URLSearchParams(hash.slice(1));
     if (!fragment.has('oauth_code') && !fragment.has('oauth_error')) return;
 
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
 
     if (fragment.has('oauth_error')) {
       setNotice({ message: fragment.get('oauth_error') || 'OAuth sign-in failed.', type: 'error' });
       return;
     }
 
+    setOauthBusy(true);
+    setNotice({ message: 'Completing sign-in…', type: 'success' });
     const verifier = sessionStorage.getItem('sequencer_oauth_verifier');
     sessionStorage.removeItem('sequencer_oauth_verifier');
     SequencerAPI.auth
@@ -63,6 +65,7 @@ export default function AuthPage({ mode = 'signin' }) {
         navigate(to(target), { replace: true });
       })
       .catch((error) => {
+        setOauthBusy(false);
         setNotice({ message: error.data?.message || error.message, type: 'error' });
       });
   }, [completeAuth, navigate, location.pathname]);

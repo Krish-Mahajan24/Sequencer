@@ -14,7 +14,11 @@ export default function ProtectedRoute({ nextPage, children }) {
   }
 
   if (!ready) {
-    return null;
+    return (
+      <main role="status" aria-live="polite" style={{ padding: '3rem', textAlign: 'center' }}>
+        Loading your library…
+      </main>
+    );
   }
 
   return children;

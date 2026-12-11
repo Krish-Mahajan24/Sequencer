@@ -153,18 +153,22 @@ export function StoreProvider({ children }) {
   );
 
   const completeAuth = useCallback(
-    async (user) => {
+    (user) => {
       const sessionObj = { ...user, signedInAt: new Date().toISOString() };
       localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
       setSession(sessionObj);
+      setReady(false);
       setDbStatus(null);
-      try {
-        readyPromiseRef.current = syncWithCloud();
-        await readyPromiseRef.current;
-      } catch {
-        // Non-fatal if sync fails right after login; page will show dbStatus if needed
-      }
-      setReady(true);
+      // Authentication is complete. Let the caller navigate immediately while
+      // protected pages and queued writes wait for the initial library sync.
+      readyPromiseRef.current = syncWithCloud()
+        .catch((error) => {
+          setDbStatus({
+            message: 'Signed in, but unable to load your saved music. ' + error.message + ' Reload to retry.',
+            failed: true,
+          });
+        })
+        .finally(() => setReady(true));
     },
     [syncWithCloud]
   );
