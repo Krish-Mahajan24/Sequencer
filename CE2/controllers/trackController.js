@@ -222,7 +222,7 @@ const batchSyncTracks = async (req, res, next) => {
     const inserted = [];
     for (const data of preparedTracks) {
       const filter = data.trackId ? { userId, trackId: data.trackId } : { userId, _id: new (require('mongoose').Types.ObjectId)() };
-      const document = await Track.findOneAndUpdate(filter, { $set: data }, { upsert: true, new: true, runValidators: true });
+      const document = await Track.findOneAndUpdate(filter, { $set: data }, { upsert: true, returnDocument: 'after', runValidators: true });
       ids.push(document._id);
       inserted.push(document);
     }

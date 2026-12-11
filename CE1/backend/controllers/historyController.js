@@ -97,7 +97,7 @@ const batchSyncHistory = async (req, res, next) => {
     await Promise.all(prepared.map(data => new History(data).validate()));
     const inserted = [];
     for (const data of prepared) {
-      inserted.push(await History.findOneAndUpdate({ userId, clientId: data.clientId }, { $set: data }, { upsert: true, new: true, runValidators: true }));
+      inserted.push(await History.findOneAndUpdate({ userId, clientId: data.clientId }, { $set: data }, { upsert: true, returnDocument: 'after', runValidators: true }));
     }
     await History.deleteMany({ userId, _id: { $nin: inserted.map(doc => doc._id) } });
 

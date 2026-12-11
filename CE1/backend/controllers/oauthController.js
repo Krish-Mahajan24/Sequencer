@@ -65,7 +65,7 @@ async function account(provider, profile, linkUserId) {
     const linked = await User.findOneAndUpdate(
       { _id: existing._id, $or: [{ [field]: { $exists: false } }, { [field]: profile.id }] },
       { $set: { [field]: profile.id } },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!linked) throw new Error('A different provider account is already connected to this email.');
     return linked;

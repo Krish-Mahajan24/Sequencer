@@ -112,7 +112,7 @@ const batchSyncSequences = async (req, res, next) => {
     const inserted = [];
     for (const data of prepared) {
       const filter = data.clientId ? { userId, clientId: data.clientId } : { userId, _id: new (require('mongoose').Types.ObjectId)() };
-      const document = await Sequence.findOneAndUpdate(filter, { $set: data }, { upsert: true, new: true, runValidators: true });
+      const document = await Sequence.findOneAndUpdate(filter, { $set: data }, { upsert: true, returnDocument: 'after', runValidators: true });
       ids.push(document._id);
       inserted.push(document);
     }
