@@ -7,7 +7,7 @@
   },
   "description": "Sequencer - Mood-transition playlist ordering tool with MVC Backend & MongoDB Atlas",
   "scripts": {
-    "postinstall": "npm ci --prefix CE2 && npm ci --prefix FE",
+    "postinstall": "npm ci --prefix CE2 && npm ci --include=dev --prefix FE",
     "build": "npm run build --prefix FE && node scripts/build-vercel.cjs",
     "start": "node CE2/server.js",
     "dev": "node --watch CE2/server.js",
