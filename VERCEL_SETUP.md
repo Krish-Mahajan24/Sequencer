@@ -1,8 +1,7 @@
 # Vercel deployment
 
 The `sequencer` project in `krish-mahajan24` deploys the repository root using
-the Express preset. `server.js` exports the API. The build copies only
-`frontend/` into `public/` so Vercel can serve the site through its CDN.
+the Express preset. `server.js` exports the API. The build builds `FE/` and copies only frontend assets into `public/` so Vercel can serve the site through its CDN.
 Both `/` and `/frontend/` expose the web app; API calls use the same origin.
 
 `vercel.json` installs the locked backend dependencies and runs the static build.
@@ -47,7 +46,7 @@ Run the database and OAuth integration tests locally. To exercise the deployed
 CRUD API with a temporary test account that the script cleans up:
 
 ```sh
-API_TEST_BASE=https://sequencer-sable.vercel.app/api node backend/test/crud-live.cjs
+API_TEST_BASE=https://sequencer-sable.vercel.app/api node CE2/test/crud-live.cjs
 ```
 
 Also verify both social sign-in flows through the deployed site's sign-in

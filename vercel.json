@@ -6,13 +6,21 @@
   "functions": {
     "server.js": {
       "maxDuration": 60,
-      "includeFiles": "backend/views/**"
+      "includeFiles": [
+        "CE2/views/**",
+        "FE/dist/index.html"
+      ]
     }
   },
   "headers": [
     {
       "source": "/api/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

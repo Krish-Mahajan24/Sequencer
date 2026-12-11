@@ -5,7 +5,7 @@ The application uses the Express API for accounts, profiles, passwords, tracks, 
 1. Create an Atlas cluster and a database user with read/write access to the `sequencer` database.
 2. In Atlas Network Access, allow the IP address of the machine running the backend. For a hosted backend, configure access for that host.
 3. Copy the cluster's connection string for a Node.js application.
-4. Set `MONGO_URI` in `backend/.env`, replacing the username, password, and cluster hostname. Use `/sequencer` as the database path. If the URI omits a database name, the backend defaults to `sequencer`; `MONGO_DB_NAME` can override it. URL-encode special characters in the password.
+4. Set `MONGO_URI` in `CE2/.env`, replacing the username, password, and cluster hostname. Use `/sequencer` as the database path. If the URI omits a database name, the backend defaults to `sequencer`; `MONGO_DB_NAME` can override it. URL-encode special characters in the password.
 5. Set `JWT_SECRET` to a private random value. Keep `.env` out of source control.
 6. Restart the backend from the project directory with `npm start`.
 7. Open `http://localhost:5050/api/health`. It must return HTTP 200 and `"database":"Connected"`. An unavailable database returns HTTP 503.
@@ -19,7 +19,7 @@ For a deployed application, set `MONGO_URI` and `JWT_SECRET` in the backend host
 A real MongoDB integration test is included. Run against a dedicated test database:
 
 ```sh
-MONGO_TEST_URI=mongodb://127.0.0.1:27017/sequencer_integration_test node backend/test/mongodb.integration.cjs
+MONGO_TEST_URI=mongodb://127.0.0.1:27017/sequencer_integration_test node CE2/test/mongodb.integration.cjs
 ```
 
 The test creates and removes its own accounts. It checks authentication, profile/password updates, all four music collections, stable IDs, saved sequence fields, user isolation, empty collections, and preservation of existing tracks when a replacement fails validation.

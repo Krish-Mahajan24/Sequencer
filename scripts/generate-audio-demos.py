@@ -1,6 +1,6 @@
 import wave, math, struct
 from pathlib import Path
-out=Path('frontend/assets/audio')
+out=Path('FE/public/assets/audio')
 rate=22050
 for name,bpm,base in [('low-tide',68,164.81),('slow-static',78,174.61),('half-light',96,196),('wire-and-wave',112,220),('redline',128,246.94)]:
  beat=60/bpm; duration=beat*8; notes=[1,1.25,1.5,1.25,1.125,1.5,1.75,1.5]

@@ -2,18 +2,23 @@
   "name": "sequencer-project",
   "version": "1.0.0",
   "main": "server.js",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Sequencer - Mood-transition playlist ordering tool with MVC Backend & MongoDB Atlas",
   "scripts": {
-    "postinstall": "npm ci --prefix backend && npm ci --prefix frontend",
-    "build": "npm run build --prefix frontend && node scripts/build-vercel.cjs",
-    "start": "node backend/server.js",
-    "dev": "node --watch backend/server.js",
-    "dev:frontend": "npm run dev --prefix frontend",
-    "backend": "cd backend && npm run dev",
-    "install:all": "cd backend && npm install && cd ../frontend && npm install"
+    "postinstall": "npm ci --prefix CE2 && npm ci --prefix FE",
+    "build": "npm run build --prefix FE && node scripts/build-vercel.cjs",
+    "start": "node CE2/server.js",
+    "dev": "node --watch CE2/server.js",
+    "dev:frontend": "npm run dev --prefix FE",
+    "backend": "cd CE2 && npm run dev",
+    "install:all": "cd CE2 && npm install && cd ../FE && npm install",
+    "test": "node CE2/test/catalog.integration.cjs && node CE2/test/mongodb.integration.cjs && node CE2/test/oauth.integration.cjs"
   },
-  "dependencies": { "express": "^4.21.0" },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
   "keywords": [
     "sequencer",
     "mvc",

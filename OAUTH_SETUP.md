@@ -1,6 +1,6 @@
 # Google and GitHub sign-in
 
-Set these values in `backend/.env` (never in browser JavaScript):
+Set these values in `CE2/.env` (never in browser JavaScript):
 
 ```dotenv
 APP_URL=http://localhost:5050/frontend

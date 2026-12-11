@@ -40,9 +40,10 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 // Serve static built React frontend files if accessed via backend
-const frontendDistPath = path.resolve(__dirname, '..', 'frontend', 'dist');
+const frontendDistPath = path.resolve(__dirname, '..', 'FE', 'dist');
 const publicFrontendPath = path.resolve(__dirname, '..', 'public');
 const frontendPath = fs.existsSync(frontendDistPath) ? frontendDistPath : publicFrontendPath;
+app.use('/CE1', express.static(path.resolve(__dirname, '..', 'CE1', 'frontend')));
 app.use('/frontend', express.static(frontendPath));
 app.use(express.static(frontendPath));
 
